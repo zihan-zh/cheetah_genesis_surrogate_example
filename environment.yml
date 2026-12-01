@@ -1,0 +1,17 @@
+name: lcls-cheetah-fel
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pytorch-cpu
+  - botorch  # needed to unpickle the surrogate's input/output scalers
+  - numpy
+  - matplotlib
+  - jupyterlab
+  - ipykernel
+  - ipywidgets
+  - git
+  - pip
+  - pip:
+      # Released Cheetah (<= 0.8.4) cannot parse the current LCLS Bmad lattice; the fix is on master (0.8.5-dev).
+      - cheetah-accelerator @ git+https://github.com/desy-ml/cheetah.git@73c4f8692ecbc76d49d138f32843a567ac3929c8
