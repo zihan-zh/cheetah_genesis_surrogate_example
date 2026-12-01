@@ -4,7 +4,7 @@ channels:
 dependencies:
   - python=3.12
   - pytorch-cpu
-  - botorch  # needed to unpickle the surrogate's input/output scalers
+  - lume-torch=3.0  # loads the FEL surrogate (LUME-torch TorchModel)
   - numpy
   - matplotlib
   - jupyterlab
