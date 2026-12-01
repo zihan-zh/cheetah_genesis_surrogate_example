@@ -13,14 +13,19 @@ conda env create -f environment.yml
 conda activate lcls-cheetah-fel
 python -m ipykernel install --user --name lcls-cheetah-fel  # optional: register the env as a Jupyter kernel
 
-export LCLS_LATTICE=/path/to/lcls-lattice  # clone of https://github.com/slaclab/lcls-lattice
+export LCLS_LATTICE=/path/to/lcls-lattice  # clone of https://github.com/slaclab/lcls-lattice (on S3DF also: /sdf/group/ad/sw/scm/repos/optics/lcls-lattice)
 jupyter lab lcls_cheetah_fel_surrogate.ipynb
 ```
 
 ## Notes
 
-- **Cheetah version:** the Bmad importer of the released Cheetah versions (≤ 0.8.4) cannot parse the current lcls-lattice, so `environment.yml` pins Cheetah `master` (commit `73c4f86`, 0.8.5-dev). Switch to `cheetah-accelerator>=0.8.5` once it is released.
-- **Tested with** lcls-lattice `91cffb3` (2026-11-17, saved notebook outputs) and `120cc5c`, using Python 3.12, PyTorch 2.15 (CPU) and BoTorch 0.17. At the undulator entrance Cheetah and Bmad (Tao) agree within 0.3 % in β and 0.01 in α.
+- **Cheetah version:** the lcls-lattice Bmad files are valid (Bmad/Tao reads them), but the Bmad importer of every released Cheetah (≤ 0.8.4) fails on them, e.g. on overlays with `var` lists and on attribute expressions such as `l = dbsy52c[l]-dbsy52c1[l]`. Therefore `environment.yml` pins Cheetah `master` (commit `73c4f86`, 0.8.5-dev). Switch to `cheetah-accelerator>=0.8.5` once it is released.
+- **Tested with** lcls-lattice `91cffb3` (2026-11-17, saved notebook outputs; same `bmad/` and `cheetah/` content as release `2026.11.10`), `120cc5c`, and the S3DF release copy. Software: Python 3.12, PyTorch 2.15 (CPU) and BoTorch 0.17. At the undulator entrance Cheetah and Bmad (Tao) agree within 0.3 % in β and 0.01 in α.
+- **Pre-converted lattice:** lcls-lattice also ships `cheetah/nc_hxr.json`. It includes PV aliases and loads with Cheetah ≥ 0.8.3, but as of release `2026.11.10` it is out of date:
+  - Its quadrupole strengths are those of the April 2024 lattice; 43 of them have changed since.
+  - It has no cavity type, so all cavities load as standing wave instead of traveling wave.
+
+  As a result, βx and βy at the undulator entrance come out 6 % and 4 % below the Bmad design, so this example converts the Bmad lattice directly.
 - **FEL surrogate** (`fel_surrogate/`): by J. Morgan, from [JenFMorgan/FEL_lume_model](https://github.com/JenFMorgan/FEL_lume_model) (`archive/FEL_lume_model/model`, commit `9f60185`).
   - Inputs: αx, αy, βx, βy [m], normalized emittances εn,x and εn,y [m], and taper.
   - Outputs: pulse energy [µJ], bandwidth [eV], peak intensity [arb. u.] and photon energy [eV].
