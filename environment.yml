@@ -5,6 +5,7 @@ dependencies:
   - python=3.12
   - pytorch-cpu
   - lume-torch=3.0  # loads the FEL surrogate (LUME-torch TorchModel)
+  - openpmd-beamphysics  # particle-beam files and plots
   - numpy
   - matplotlib
   - jupyterlab
